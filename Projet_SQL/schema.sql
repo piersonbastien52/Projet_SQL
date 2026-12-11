@@ -52,7 +52,14 @@ CREATE TABLE seance (
     id_salle        INTEGER NOT NULL REFERENCES salle(id_salle),
     id_film         INTEGER NOT NULL REFERENCES film(id_film),
     debut           TIMESTAMP NOT NULL,
-    places_vendues  INTEGER NOT NULL DEFAULT 0 CHECK (places_vendues >= 0)
-    prix            DECIMAL(10,2)  CHECK (prix IS NULL OR prix >= 0),
-    
+    places_vendues  INTEGER NOT NULL DEFAULT 0 CHECK (places_vendues >= 0),
+    prix            DECIMAL(10,2)  CHECK (prix IS NULL OR prix >= 0)
 );
+
+CREATE VIEW v_cinema AS SELECT id_cinema, nom FROM cinema;
+CREATE VIEW v_film AS SELECT id_film, titre, nom AS genre, duree_min FROM film JOIN genre ON film.id_genre = genre.id_genre;
+CREATE VIEW v_seance AS SELECT c.nom AS cinema, s.nom AS salle, f.titre AS film, se.debut, s.capacite, se.places_vendues, se.prix
+                        FROM seance se
+                        JOIN salle s ON se.id_salle = s.id_salle
+                        JOIN cinema c ON s.id_cinema = c.id_cinema
+                        JOIN film f ON se.id_film = f.id_film;
