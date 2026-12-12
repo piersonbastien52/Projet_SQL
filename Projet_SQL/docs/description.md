@@ -25,7 +25,6 @@ Elle permet de retrouver les séances d'une semaine, leurs prix, le taux de remp
 ### Genre
 
 - Un genre a forcément un nom.
-- Le nom d’un genre est unique.
 - Un genre n’est pas un film : plusieurs films peuvent partager le même genre.
 
 ### Film
@@ -33,10 +32,8 @@ Elle permet de retrouver les séances d'une semaine, leurs prix, le taux de remp
 - Un film a forcément un titre unique.
 - Un film a forcément une durée (en minute).
 - La durée d’un film doit être supérieure à 0.
-- Un film a forcément un seul genre.
-- chaque film porte un code CCD
+- Chaque film porte un code CCD UNIQUE de 6 caractères
 - un film a forcément une date de sortie
-- un film à focément un code CCD UNIQUE
 
 ### Séance
 
@@ -44,19 +41,20 @@ Elle permet de retrouver les séances d'une semaine, leurs prix, le taux de remp
 - Une séance débute forcément à une date et une heure.
 - Une séance se déroule forcément dans une salle.
 - Une séance a un prix plein ; il est connu ou à confirmer (NULL).
-- Si le prix est renseigné, il ne peut pas être négatif.
 - Une séance à prix inconnu reste programmée.
-- Une séance a un nombre de places vendues : minimum 0
 - Une séance à un prix même NULL
-- Une séance ne peut pas avoir moins de 0 place vendu
 
 ## Hypothèses
 
-// la plupart des hypothèses posées on pu être testé dans le fichier tests.sql, elles n'ont donc plus leur place dans hypothèses mais en règles métiers
+- Pas deux séances en même temps dans la même salle
+- Le nom d’un genre est unique.
+- Une séance a un nombre de places vendues de minimum 0
+- Une séance ne peut pas avoir moins de 0 place vendu
+- Si le prix d'une séance est renseigné, il ne peut pas être négatif.
+- Un film a forcément un seul genre.
 
 ## Limites connues
 
-- une séance à un prix unique
-- places vendues supérieur au maximum égal à la capacité de la salle concernée.
-- Pas deux séances en même temps dans la même salle
+- une fluctuation du prix pour une séance
+- places vendues supérieur à la capacité de la salle concernée.
 - Un cinéma possède une ou plusieurs salles.

@@ -80,7 +80,6 @@ JOIN genre g ON g.nom = v.genre;
 
 -- ---------------------------------------------------------------------
 -- Séances (35)
--- Aucune salle n'a deux séances qui se chevauchent.
 -- ---------------------------------------------------------------------
 INSERT INTO seance (id_salle, id_film, debut, places_vendues, prix)
 SELECT s.id_salle, f.id_film, CAST(v.debut AS TIMESTAMP), v.places, CAST(v.prix AS DECIMAL(10,2))
@@ -138,6 +137,9 @@ FROM (VALUES
     ('Cinéma Eldorado', 'Salle 1', 'Le Dernier Horizon',      '2027-01-18 20:30:00', 120, 11.00),
     ('Cinéma Cap Vert', 'Salle 2', 'Le Phare Oublié',         '2027-01-19 20:30:00',  75,  9.50)
 ) AS v(cinema, salle, film, debut, places, prix)
+
+
+
 JOIN cinema c ON c.nom = v.cinema
 JOIN salle  s ON s.id_cinema = c.id_cinema AND s.nom = v.salle
 JOIN film   f ON f.titre = v.film;

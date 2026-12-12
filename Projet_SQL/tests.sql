@@ -12,13 +12,30 @@
 
 -- Cinéma
 
--- @accepte Un cinéma avec un nom et une adresse, sans salle ni séance, est valide.
-INSERT INTO cinema (nom, adresse)
-VALUES ('Cinéma de test', '1 rue du Test, 21000 Dijon');
+-- @accepte Un cinéma avec un nom, une adresse et sa première salle est valide.
+WITH nouveau AS (
+    INSERT INTO cinema (nom, adresse)
+    VALUES ('Cinéma de test', '1 rue du Test, 21000 Dijon')
+    RETURNING id_cinema
+)
+INSERT INTO salle (id_cinema, nom, capacite)
+SELECT id_cinema, 'Salle 1', 100 FROM nouveau;
+SET CONSTRAINTS ALL IMMEDIATE;
 
--- @accepte Une adresse de 100 caractères est valide .
+-- @accepte Une adresse de 100 caractères est valide.
+WITH nouveau AS (
+    INSERT INTO cinema (nom, adresse)
+    VALUES ('Cinéma de test 2', repeat('a', 100))
+    RETURNING id_cinema
+)
+INSERT INTO salle (id_cinema, nom, capacite)
+SELECT id_cinema, 'Salle 1', 10 FROM nouveau;
+SET CONSTRAINTS ALL IMMEDIATE;
+
+-- @refuse Un cinéma sans aucune salle est refusé à la validation.
 INSERT INTO cinema (nom, adresse)
-VALUES ('Cinéma de test', repeat('a', 100));
+VALUES ('Cinéma sans salle', '2 rue du Test, 21000 Dijon');
+SET CONSTRAINTS ALL IMMEDIATE;
 
 -- @refuse Un cinéma sans nom.
 INSERT INTO cinema (nom, adresse)
@@ -74,6 +91,7 @@ SELECT nouveau.id_cinema,
     (SELECT nom FROM salle ORDER BY id_salle LIMIT 1),
     100
 FROM nouveau;
+SET CONSTRAINTS ALL IMMEDIATE;
 
 -- @refuse Une salle sans nom.
 INSERT INTO salle (id_cinema, nom, capacite)
