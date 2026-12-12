@@ -59,7 +59,7 @@ CREATE TABLE seance (
     debut           TIMESTAMP NOT NULL,
     places_vendues  INTEGER NOT NULL DEFAULT 0 CHECK (places_vendues >= 0),
     prix            DECIMAL(10,2)  CHECK (prix IS NULL OR prix >= 0), -- prix peut être NULL 
-    UNIQUE (id_salle, debut)
+    CONSTRAINT uk_seance_salle_debut UNIQUE (id_salle, debut)
 );
 
 CREATE VIEW v_cinema AS SELECT nom AS cinema FROM cinema;
@@ -71,7 +71,13 @@ film.duree_min
 FROM film 
 JOIN genre ON film.id_genre = genre.id_genre;
 
-CREATE VIEW v_seance AS SELECT c.nom AS cinema, s.nom AS salle, f.titre AS  film, se.debut, s.capacite, se.places_vendues, se.prix
+CREATE VIEW v_seance AS SELECT 
+c.nom AS cinema, s.nom AS salle, 
+f.titre AS  film, 
+se.debut, 
+s.capacite, 
+se.places_vendues, 
+se.prix
     FROM seance se
     JOIN salle s ON se.id_salle = s.id_salle
     JOIN cinema c ON s.id_cinema = c.id_cinema
