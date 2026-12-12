@@ -121,3 +121,19 @@ j'ai gardé lê fichier entier et fusionné dans le projet.
 5. **Ce que j'aurais dû préciser dans le prompt** :
 
 Résultat cohérent avec mes attentes, le context est bon, je n'ai donc pas d'ajout à faire (selon moi)
+
+========================================================================================================================
+
+1. **Prompt utilisé** (copié tel quel) :
+
+à partir des exigences listé dans le fichier README et le fichier txt, analyse chaque fichier et fait mois une liste des erreurs, manques, incohérences dans ce projet
+
+2. **Proposition reçue** (extrait utile) :
+
+3. **Ce que j'ai vérifié, et comment** (petit jeu de données, contre-exemple, calcul à la main...) :
+
+4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
+
+5. **Ce que j'aurais dû préciser dans le prompt** :
+
+j'aurais peut être pu demander l'execution de chaque fichier et qu'elle réalise des tests sur chacun d'entre eux pour verifier le fonctionnement correct de la base de donnée.

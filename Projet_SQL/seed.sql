@@ -54,26 +54,26 @@ JOIN cinema c ON c.nom = v.cinema;
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
 SELECT v.titre, g.id_genre, v.duree_min, v.annee, v.code
 FROM (VALUES
-    ('Le Dernier Horizon',        'Science-fiction', 130, 2025, 'CCD0001'),
-    ('Nuit Blanche à Dijon',      'Comédie',          95, 2024, 'CCD0002'),
-    ('Les Vignes de Bourgogne',   'Drame',           118, 2023, 'CCD0003'),
-    ('Course Folle',              'Action',          105, 2025, 'CCD0004'),
-    ('Le Petit Dragon',           'Animation',        85, 2024, 'CCD0005'),
-    ('Étoiles Mortes',            'Science-fiction', 142, 2022, 'CCD0006'),
-    ('Le Grand Quiproquo',        'Comédie',          92, 2023, 'CCD0007'),
-    ('Sous la Pluie',             'Drame',           110, 2021, 'CCD0008'),
-    ('Opération Valise',          'Action',          100, 2024, 'CCD0009'),
-    ('Pomme et Poire',            'Animation',        78, 2025, 'CCD0010'),
-    ('Orbite Zéro',               'Science-fiction', 125, 2023, 'CCD0011'),
-    ('Mariage en Folie',          'Comédie',          98, 2022, 'CCD0012'),
-    ('La Dernière Lettre',        'Drame',           135, 2020, 'CCD0013'),
-    ('Poursuite Nocturne',        'Action',          108, 2025, 'CCD0014'),
-    ('Les Aventures de Mousse',   'Animation',        82, 2023, 'CCD0015'),
-    ('Le Cercle Brisé',           'Drame',           121, 2019, 'CCD0016'),
-    ('Zéro Gravité',              'Science-fiction', 115, 2024, 'CCD0017'),
-    ('Coup de Théâtre',           'Comédie',          90, 2022, 'CCD0018'),
-    ('Mission Cobra',             'Action',          112, 2025, 'CCD0019'),
-    ('Le Phare Oublié',           'Drame',           128, 2021, 'CCD0020')
+    ('Le Dernier Horizon',        'Science-fiction', 130, 2025, 'CCD001'),
+    ('Nuit Blanche à Dijon',      'Comédie',          95, 2024, 'CCD002'),
+    ('Les Vignes de Bourgogne',   'Drame',           118, 2023, 'CCD003'),
+    ('Course Folle',              'Action',          105, 2025, 'CCD004'),
+    ('Le Petit Dragon',           'Animation',        85, 2024, 'CCD005'),
+    ('Étoiles Mortes',            'Science-fiction', 142, 2022, 'CCD006'),
+    ('Le Grand Quiproquo',        'Comédie',          92, 2023, 'CCD007'),
+    ('Sous la Pluie',             'Drame',           110, 2021, 'CCD008'),
+    ('Opération Valise',          'Action',          100, 2024, 'CCD009'),
+    ('Pomme et Poire',            'Animation',        78, 2025, 'CCD010'),
+    ('Orbite Zéro',               'Science-fiction', 125, 2023, 'CCD011'),
+    ('Mariage en Folie',          'Comédie',          98, 2022, 'CCD012'),
+    ('La Dernière Lettre',        'Drame',           135, 2020, 'CCD013'),
+    ('Poursuite Nocturne',        'Action',          108, 2025, 'CCD014'),
+    ('Les Aventures de Mousse',   'Animation',        82, 2023, 'CCD015'),
+    ('Le Cercle Brisé',           'Drame',           121, 2019, 'CCD016'),
+    ('Zéro Gravité',              'Science-fiction', 115, 2024, 'CCD017'),
+    ('Coup de Théâtre',           'Comédie',          90, 2022, 'CCD018'),
+    ('Mission Cobra',             'Action',          112, 2025, 'CCD019'),
+    ('Le Phare Oublié',           'Drame',           128, 2021, 'CCD020')
 ) AS v(titre, genre, duree_min, annee, code)
 JOIN genre g ON g.nom = v.genre;
 

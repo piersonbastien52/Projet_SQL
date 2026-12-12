@@ -37,7 +37,7 @@ erDiagram
         int id_genre FK "NOT NULL"
         int duree_min "NOT NULL, > 0"
         int annee_de_sortie "NOT NULL, >= 1888"
-        char code_CCD UK "NOT NULL, unique, CHAR(7)"
+        char code_CCD UK "NOT NULL, unique, CHAR(6)"
     }
 
     seance {

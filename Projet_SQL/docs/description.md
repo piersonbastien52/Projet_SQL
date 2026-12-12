@@ -50,11 +50,6 @@ Elle permet de retrouver les séances d'une semaine, leurs prix, le taux de remp
 - Une séance à un prix même NULL
 - Une séance ne peut pas avoir moins de 0 place vendu
 
-### Historique
-
-- Toute séance doit être référencée dans l’Historique.
-- Une séance n’apparaît qu’une seule fois dans l’Historique.
-
 ## Hypothèses
 
 // la plupart des hypothèses posées on pu être testé dans le fichier tests.sql, elles n'ont donc plus leur place dans hypothèses mais en règles métiers

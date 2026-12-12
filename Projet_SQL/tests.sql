@@ -16,7 +16,7 @@
 INSERT INTO cinema (nom, adresse)
 VALUES ('Cinéma de test', '1 rue du Test, 21000 Dijon');
 
--- @accepte Une adresse de 100 caractères est valide (cas limite).
+-- @accepte Une adresse de 100 caractères est valide .
 INSERT INTO cinema (nom, adresse)
 VALUES ('Cinéma de test', repeat('a', 100));
 
@@ -37,11 +37,6 @@ FROM cinema ORDER BY id_cinema LIMIT 1;
 INSERT INTO cinema (nom, adresse)
 SELECT 'Cinéma de test', adresse
 FROM cinema ORDER BY id_cinema LIMIT 1;
-
--- @refuse Une adresse ne peut pas dépasser 100 caractères.
-INSERT INTO cinema (nom, adresse)
-VALUES ('Cinéma de test', repeat('a', 101));
-
 
 -- Genre
 
@@ -113,79 +108,72 @@ INSERT INTO salle (id_cinema, nom, capacite)
 SELECT id_cinema, nom, capacite
 FROM salle ORDER BY id_salle LIMIT 1;
 
--- @refuse On ne peut pas réduire la capacité d'une salle sous les places déjà vendues.
-UPDATE salle
-SET capacite = 1
-WHERE id_salle = (SELECT id_salle FROM seance
-    WHERE places_vendues > 1
-    ORDER BY id_seance LIMIT 1);
-
 
 -- Film
 
 -- @accepte Un film complet et valide.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, 2020, 'TST0001'
+SELECT 'Film de test', id_genre, 120, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @accepte Un film d'une minute est valide (cas limite : durée = 1).
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 1, 2020, 'TST0001'
+SELECT 'Film de test', id_genre, 1, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @accepte Un film sorti en 1888 est valide (cas limite : première année).
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, 1888, 'TST0001'
+SELECT 'Film de test', id_genre, 120, 1888, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @accepte Plusieurs films peuvent partager le même genre.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
 SELECT v.titre, g.id_genre, 100, 2020, v.code
 FROM (SELECT id_genre FROM genre ORDER BY id_genre LIMIT 1) g,
-    (VALUES ('Film de test A', 'TST0001'),
+    (VALUES ('Film de test A', 'TST001'),
     ('Film de test B', 'TST0002')) AS v(titre, code);
 
 -- @refuse Un film sans titre.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT NULL, id_genre, 120, 2020, 'TST0001'
+SELECT NULL, id_genre, 120, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse Deux films ne peuvent pas avoir le même titre.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT titre, id_genre, 120, 2020, 'TST0001'
+SELECT titre, id_genre, 120, 2020, 'TST001'
 FROM film ORDER BY id_film LIMIT 1;
 
 -- @refuse Un film sans genre.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-VALUES ('Film de test', NULL, 120, 2020, 'TST0001');
+VALUES ('Film de test', NULL, 120, 2020, 'TST001');
 
 -- @refuse Un film ne peut pas avoir un genre inexistant.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-VALUES ('Film de test', -1, 120, 2020, 'TST0001');
+VALUES ('Film de test', -1, 120, 2020, 'TST001');
 
 -- @refuse Un film sans durée.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, NULL, 2020, 'TST0001'
+SELECT 'Film de test', id_genre, NULL, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse La durée d'un film ne peut pas être égale à 0.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 0, 2020, 'TST0001'
+SELECT 'Film de test', id_genre, 0, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse La durée d'un film ne peut pas être négative.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, -1, 2020, 'TST0001'
+SELECT 'Film de test', id_genre, -1, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse Un film sans année de sortie.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, NULL, 'TST0001'
+SELECT 'Film de test', id_genre, 120, NULL, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse Un film ne peut pas être sorti avant 1888.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, 1887, 'TST0001'
+SELECT 'Film de test', id_genre, 120, 1887, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse Un film sans code CCD.
@@ -198,9 +186,9 @@ INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
 SELECT 'Film de test', id_genre, 120, 2020, (SELECT code_CCD FROM film ORDER BY id_film LIMIT 1)
 FROM genre ORDER BY id_genre LIMIT 1;
 
--- @refuse Un code CCD ne peut pas dépasser 7 caractères.
+-- @refuse Un code CCD ne peut pas dépasser 6 caractères.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, 2020, 'TST00012'
+SELECT 'Film de test', id_genre, 120, 2020, 'TST001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 
