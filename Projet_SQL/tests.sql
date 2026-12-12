@@ -19,21 +19,22 @@ INSERT INTO cinema (nom) VALUES (NULL);
 
 -- @refuse Deux cinémas ne peuvent pas porter le même nom.
 INSERT INTO cinema (nom) VALUES ('Cinéma de test');
-INSERT INTO cinema (nom) VALUES ('Cinéma de test');
+INSERT INTO cinema (nom) VALUES ('Cinéma de test'); -- pas nécessaire car l.15 on ajoute déjà un cinéma avec ce nom, mais c'est pour tester la contrainte d'unicité.
 
 -- Genre
 
 -- @refuse Un genre sans nom.
 INSERT INTO genre (nom) VALUES (NULL);
 
--- @refuse Le nom d'un genre est unique.
-INSERT INTO genre (nom) VALUES ('test')
-INSERT INTO genre (nom) VALUES ('test');
+-- @refuse Deux genres ne peuvent pas porter le même nom.
+INSERT INTO genre (nom) VALUES ('Comédie');
+INSERT INTO genre (nom) VALUES ('Comédie');
 
 
 -- Salle
 
 -- @accepte Une salle complète et valide.
+
 INSERT INTO salle (id_cinema, nom, capacite)
 SELECT id_cinema, 'Salle de test', 100
 FROM cinema;

@@ -34,7 +34,7 @@ requêtes. Le modèle est libre. Seules trois vues sont imposées (le
   un code CCD (référence Cinémas Côte-d'Or), 6 caractères, obligatoire et
   unique, dans la colonne `code_ccd` de la table des films. Il figure dans
   le modèle, le diagramme et la description.
--->
+  -->
 
 ## Définitions utilisées par les questions
 
@@ -48,20 +48,20 @@ requêtes. Le modèle est libre. Seules trois vues sont imposées (le
 
 ## Les questions (fichier `queries.sql`)
 
-| | Question | Colonnes, dans cet ordre |
-|---|---|---|
-| Q1 | Pour **chaque cinéma**, le nombre de séances de la semaine et leur prix moyen (prix connus), arrondi à 2 décimales. Un cinéma sans séance dans la semaine apparaît avec 0 et une valeur vide (NULL). | `cinema, nb_seances, prix_moyen` |
-| Q2 | La séance de la semaine la **moins** remplie, **avec tous les ex æquo**. Taux arrondi à 2 décimales. | `cinema, salle, film, debut, taux_remplissage` |
-| Q3 | Les films projetés dans la semaine dans **au moins 3 cinémas différents**, triés par nombre de cinémas décroissant puis par titre. | `film, nb_cinemas` |
-| Q4 | Les films qui n'ont **aucune** séance dans la semaine à un prix inférieur à 7 €, **y compris les films sans séance dans la semaine**. | `film` |
-| Q5 | Les 3 films qui ont vendu le plus de places dans la semaine, **ex æquo de la 3e place compris**. | `film, places_vendues` |
+|     | Question                                                                                                                                                                                             | Colonnes, dans cet ordre                       |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Q1  | Pour **chaque cinéma**, le nombre de séances de la semaine et leur prix moyen (prix connus), arrondi à 2 décimales. Un cinéma sans séance dans la semaine apparaît avec 0 et une valeur vide (NULL). | `cinema, nb_seances, prix_moyen`               |
+| Q2  | La séance de la semaine la **moins** remplie, **avec tous les ex æquo**. Taux arrondi à 2 décimales.                                                                                                 | `cinema, salle, film, debut, taux_remplissage` |
+| Q3  | Les films projetés dans la semaine dans **au moins 3 cinémas différents**, triés par nombre de cinémas décroissant puis par titre.                                                                   | `film, nb_cinemas`                             |
+| Q4  | Les films qui n'ont **aucune** séance dans la semaine à un prix inférieur à 7 €, **y compris les films sans séance dans la semaine**.                                                                | `film`                                         |
+| Q5  | Les 3 films qui ont vendu le plus de places dans la semaine, **ex æquo de la 3e place compris**.                                                                                                     | `film, places_vendues`                         |
 
 ## Le contrat : trois vues obligatoires (dans `schema.sql`)
 
-| Vue | Colonnes | Une ligne = |
-|---|---|---|
-| `v_cinema` | `cinema` | un cinéma |
-| `v_film` | `film`, `genre`, `duree_min` | un film |
+| Vue        | Colonnes                                                                 | Une ligne =                               |
+| ---------- | ------------------------------------------------------------------------ | ----------------------------------------- |
+| `v_cinema` | `cinema`                                                                 | un cinéma                                 |
+| `v_film`   | `film`, `genre`, `duree_min`                                             | un film                                   |
 | `v_seance` | `cinema`, `salle`, `film`, `debut`, `capacite`, `places_vendues`, `prix` | une séance (passées et futures comprises) |
 
 `debut` est une date avec heure (`timestamp`), `prix` est vide (NULL) quand
@@ -84,16 +84,16 @@ Au moins 4 cinémas, 10 films, 3 genres, et :
 
 ## Livrables (ce dépôt, sur la branche `main`)
 
-| Fichier | Contenu |
-|---|---|
-| `docs/description.md` | Description fonctionnelle, règles, **hypothèses** et limites |
-| `docs/diagramme.md` | Diagramme entité-relation (Mermaid) et cardinalités |
-| `schema.sql` | Tables, contraintes, les trois vues |
-| `seed.sql` | Données |
-| `queries.sql` | Q1 à Q5, une requête par marqueur `-- Qn` |
-| `tests.sql` | Au moins 6 contre-exemples `-- @refuse` et des exemples `-- @accepte` |
-| `docs/ia.md` | Une proposition d'IA que vous avez vérifiée, corrigée ou rejetée |
-| `README.md` | Ce fichier ; ajoutez en bas vos nom, prénom et groupe |
+| Fichier               | Contenu                                                               |
+| --------------------- | --------------------------------------------------------------------- |
+| `docs/description.md` | Description fonctionnelle, règles, **hypothèses** et limites          |
+| `docs/diagramme.md`   | Diagramme entité-relation (Mermaid) et cardinalités                   |
+| `schema.sql`          | Tables, contraintes, les trois vues                                   |
+| `seed.sql`            | Données                                                               |
+| `queries.sql`         | Q1 à Q5, une requête par marqueur `-- Qn`                             |
+| `tests.sql`           | Au moins 6 contre-exemples `-- @refuse` et des exemples `-- @accepte` |
+| `docs/ia.md`          | Une proposition d'IA que vous avez vérifiée, corrigée ou rejetée      |
+| `README.md`           | Ce fichier ; ajoutez en bas vos nom, prénom et groupe                 |
 
 ## Vérifier avant de rendre
 
@@ -126,8 +126,8 @@ Pour tester vos fichiers à la main dans l'environnement du cours :
 ## Rendre le projet
 
 1. Créez votre dépôt depuis ce modèle : bouton **Use this template** ›
-   *Create a new repository*. Il peut être privé.
-2. Dans votre dépôt : *Settings* › *Collaborators* › *Add people* :
+   _Create a new repository_. Il peut être privé.
+2. Dans votre dépôt : _Settings_ › _Collaborators_ › _Add people_ :
    invitez **lgauthier1**.
 3. Travaillez sur la branche `main` et poussez régulièrement.
 
@@ -138,24 +138,24 @@ Les commits poussés après ne sont pas pris en compte.
 
 **Automatique, 10 points** (le script vous en donne 4 ; les 6 autres sont calculés à la correction) :
 
-| Points | Vérification |
-|---|---|
-| 1 | `schema.sql` s'exécute sans erreur |
-| 1 | `seed.sql` s'exécute sans erreur |
-| 1 | Contraintes : clé primaire sur chaque table, au moins 3 FK, 3 CHECK, 2 UNIQUE |
-| 1 | `tests.sql` : au moins 6 contre-exemples refusés, exemples valides acceptés |
-| 1 | Au moins 8 des 10 cas métier présents dans les données |
-| 5 | Q1 à Q5 justes (1 point chacune) |
+| Points | Vérification                                                                  |
+| ------ | ----------------------------------------------------------------------------- |
+| 1      | `schema.sql` s'exécute sans erreur                                            |
+| 1      | `seed.sql` s'exécute sans erreur                                              |
+| 1      | Contraintes : clé primaire sur chaque table, au moins 3 FK, 3 CHECK, 2 UNIQUE |
+| 1      | `tests.sql` : au moins 6 contre-exemples refusés, exemples valides acceptés   |
+| 1      | Au moins 8 des 10 cas métier présents dans les données                        |
+| 5      | Q1 à Q5 justes (1 point chacune)                                              |
 
 **Enseignant, 10 points** :
 
-| Points | Critère |
-|---|---|
-| 3 | Description : règles claires, hypothèses explicites et justifiées |
-| 2 | Diagramme cohérent avec le schéma, cardinalités justes et justifiées |
-| 2 | Choix du schéma expliqués (types, contraintes, ce qui n'est pas contraint et pourquoi) |
-| 2 | `docs/ia.md` : vérification réelle, erreur ou limite identifiée et corrigée |
-| 1 | Lisibilité : noms, commentaires utiles, dépôt propre |
+| Points | Critère                                                                                |
+| ------ | -------------------------------------------------------------------------------------- |
+| 3      | Description : règles claires, hypothèses explicites et justifiées                      |
+| 2      | Diagramme cohérent avec le schéma, cardinalités justes et justifiées                   |
+| 2      | Choix du schéma expliqués (types, contraintes, ce qui n'est pas contraint et pourquoi) |
+| 2      | `docs/ia.md` : vérification réelle, erreur ou limite identifiée et corrigée            |
+| 1      | Lisibilité : noms, commentaires utiles, dépôt propre                                   |
 
 Un score automatique de 10 ne garantit pas une bonne note : un modèle
 incohérent avec des vues « arrangées » se voit à la lecture.
