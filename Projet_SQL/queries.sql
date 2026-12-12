@@ -23,14 +23,14 @@ ORDER BY c.nom;
 
 -- Q2 Séance la moins remplie, ex æquo compris (cinema, salle, film, debut, taux_remplissage)
 
-SELECT c.nom AS cinema, s.nom AS salle, f.titre AS film, se.debut, ROUND((se.places_vendues * 100 / s.capacite), 2) AS taux_remplissage
+SELECT c.nom AS cinema, s.nom AS salle, f.titre AS film, se.debut, (se.places_vendues * 100 / s.capacite), AS taux_remplissage
 FROM seance se
 JOIN salle s ON se.id_salle = s.id_salle
 JOIN cinema c ON s.id_cinema = c.id_cinema
 JOIN film f ON se.id_film = f.id_film
 WHERE se.debut >= '2027-01-11'
 AND se.debut <  '2027-01-18'
-ORDER BY ROUND((se.places_vendues * 100 / s.capacite), 2) ASC;
+ORDER BY (se.places_vendues * 100 / s.capacite) ASC
 FETCH FIRST 1 ROWS WITH TIES;
 
 -- Q3 Films projetés dans au moins 3 cinémas (film, nb_cinemas)
@@ -66,6 +66,7 @@ ORDER BY f.titre;
 SELECT f.titre AS film, SUM(se.places_vendues) AS places_vendues
 FROM film f
 JOIN seance se ON f.id_film = se.id_film
+WHERE se.debut >= '2027-01-11' AND se.debut < '2027-01-18'
 GROUP BY f.titre
 ORDER BY places_vendues DESC
 FETCH FIRST 3 ROWS WITH TIES;   

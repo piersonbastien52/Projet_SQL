@@ -131,7 +131,7 @@ INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
 SELECT v.titre, g.id_genre, 100, 2020, v.code
 FROM (SELECT id_genre FROM genre ORDER BY id_genre LIMIT 1) g,
     (VALUES ('Film de test A', 'TST001'),
-    ('Film de test B', 'TST0002')) AS v(titre, code);
+    ('Film de test B', 'TST002')) AS v(titre, code);
 
 -- @refuse Un film sans titre.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
@@ -188,7 +188,7 @@ FROM genre ORDER BY id_genre LIMIT 1;
 
 -- @refuse Un code CCD ne peut pas dépasser 6 caractères.
 INSERT INTO film (titre, id_genre, duree_min, annee_de_sortie, code_CCD)
-SELECT 'Film de test', id_genre, 120, 2020, 'TST001'
+SELECT 'Film de test', id_genre, 120, 2020, 'TST0001'
 FROM genre ORDER BY id_genre LIMIT 1;
 
 

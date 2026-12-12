@@ -126,13 +126,53 @@ Résultat cohérent avec mes attentes, le context est bon, je n'ai donc pas d'aj
 
 1. **Prompt utilisé** (copié tel quel) :
 
-à partir des exigences listé dans le fichier README et le fichier txt, analyse chaque fichier et fait mois une liste des erreurs, manques, incohérences dans ce projet
+à partir des exigences listé dans le fichier README et le fichier txt, analyse chaque fichier et fait moi une liste des erreurs, manques, incohérences dans ce projet
 
 2. **Proposition reçue** (extrait utile) :
 
+2.1 Erreurs de syntaxe bloquantes
+Le fichier ne peut pas s’exécuter à cause de trois erreurs :
+
+Ligne 28 : virgule en trop dans genre.
+nom VARCHAR(100) NOT NULL UNIQUE,
+);
+Correction :
+
+nom VARCHAR(100) NOT NULL UNIQUE
+);
+Ligne 33 : virgule manquante après UNIQUE dans cinema.
+nom VARCHAR(100) NOT NULL UNIQUE
+adresse VARCHAR(200) NOT NULL UNIQUE
+Correction :
+
+nom VARCHAR(100) NOT NULL UNIQUE,
+adresse VARCHAR(200) NOT NULL UNIQUE
+Ligne 51 : virgule manquante après le CHECK de annee_de_sortie.
+annee_de_sortie INTEGER NOT NULL CHECK (annee_de_sortie >= 1888) -- commentaire
+code_CCD CHAR(7) NOT NULL UNIQUE
+Correction :
+
+annee_de_sortie INTEGER NOT NULL CHECK (annee_de_sortie >= 1888),
+code_CCD CHAR(7) NOT NULL UNIQUE
+
+2.6 Historique
+Le README ne demande pas explicitement une table historique séparée : il demande de conserver les séances passées et futures, ce que fait déjà seance.
+
+En revanche :
+
+docs/description.md décrit une section Historique avec des règles ;
+docs/diagramme.md ne contient plus d’historique après votre modification ;
+schema.sql ne crée pas de table historique.
+
 3. **Ce que j'ai vérifié, et comment** (petit jeu de données, contre-exemple, calcul à la main...) :
 
+J'ai vérifié le placement de mes virgules soit disant une erreur, sauf que si je les retire, le projet ne fonctionne plus. En executant le fichier .verif, j'obtient 0/4 car le fichier schéma ne fonctionne pas à cause des virgules manquantes que me demande l'ia de retirer.
+
+Il est mentionné dans le projet de mettre un historique. sauf que mettre un historique , pour y trocker deux id, n'a aucun intéret. donc propolsition refuse car je ne souhaite pas pus compliquer le schéma.
+
 4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
+
+je n'ai rien fgardé des remarques cité plus haut. en ravanche d'autres résulats d'analyses se sont révélé interessant
 
 5. **Ce que j'aurais dû préciser dans le prompt** :
 
