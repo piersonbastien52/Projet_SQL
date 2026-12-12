@@ -68,11 +68,56 @@ j'aurais pu lui demandé d'éxecuter le code savoir si il à détecté des erreu
 
 1. **Prompt utilisé** (copié tel quel) :
 
+j'ai ajouté de nouveaux éléments dans les tables, peux tu corriger le fichier sql en conséquences ?
+
 2. **Proposition reçue** (extrait utile) :
+
+J'ai réécrit tests.sql en entier. Comme les tests dépendent du schéma et du seed, j'ai aussi corrigé schema.sql et mis à jour seed.sql. J'ai exécuté les trois fichiers sur PostgreSQL 16 : les 67 blocs passent (49 @refuse, 18 @accepte). J'ai aussi vérifié que chaque refus vient bien de la contrainte visée.
 
 3. **Ce que j'ai vérifié, et comment** (petit jeu de données, contre-exemple,
    calcul à la main...) :
 
+   j'ai verifié chaque fichier modifié par l'ia et relu toutes les propositions qu'elle m'a faite
+
 4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
 
+j'ai gardé les test généraux (ce que je lui ais demandé). En revanche toutes les requêtes que je ne comprenais pas je les ais retiré, j'ai retiré les trigger qu'elle à implémenté et qu'on a pas vu en cours.
+
 5. **Ce que j'aurais dû préciser dans le prompt** :
+
+Résultat cohérent avec mes attentes, le context est bon, je n'ai donc pas d'ajout à faire (selon moi)
+
+========================================================================================================================
+
+1. **Prompt utilisé** (copié tel quel) :
+
+je vais faire un fichier seed.sql, le but étant de pieger les fausses requetes dans lequel je voudrais 5 cinéma, 20 films, 5 genres. un cinéma et un film sans séance dans la semaine. Des séances à prix inconnus, complète, le dimanche 17 après 20h, avant la semaine, après, un film projetté dans au moins 3 cinémas et deux séances ex aequo au taux de remplissage le plus bas
+
+2. **Proposition reçue** (extrait utile) :
+
+""seed.sql""
+Le fichier seed.sql est prêt. Il contient 5 cinémas, 11 salles, 5 genres, 20 films et 35 séances, sans identifiant en dur. Les INSERT de tests.sql qui laissent la base générer les identifiants ne risquent donc pas d'entrer en conflit.
+Ce que le seed contient, point par point
+
+Cinéma sans séance dans la semaine : le Cap Vert. Il a quand même une séance le dimanche 10 janvier et deux séances après la semaine, dont une à lundi 18 janvier à 00:00:00 pile. Un filtre de dates oublié ou un BETWEEN sans heures se fait donc piéger.
+Film sans séance dans la semaine : « Le Phare Oublié », qui a des séances avant et après.
+Prix inconnus : 6 séances à NULL, dont 2 complètes.
+Séances complètes : 4.
+Dimanche 17 : 3 séances après 20h (20:30, 21:15 et 23:30), plus une séance pile à 20:00:00 pour tester « après 20h » au sens strict ou large, et 2 séances plus tôt dans la journée.
+Avant la semaine : 4 séances. Après : 3 séances. Une séance à lundi 11 janvier 00:00:00 pile appartient à la semaine.
+Film projeté dans au moins 3 cinémas : « Le Dernier Horizon », dans 4 cinémas. C'est le seul film dans ce cas.
+Ex aequo au taux de remplissage le plus bas : deux séances à 20 %, le mercredi 13 janvier : 40/200 à l'Eldorado et 10/50 au Devosge. Les capacités diffèrent, donc un tri sur les places vendues donne un autre résultat. Une division entière donne 0 presque partout. Toutes les autres séances sont à 40 % ou plus.
+Noms de salle répétés : « Salle 1 » et « Salle 2 » existent dans plusieurs cinémas, ce qui piège les jointures sans le cinéma.
+
+3. **Ce que j'ai vérifié, et comment** (petit jeu de données, contre-exemple,
+   calcul à la main...) :
+
+j'ai verifier les données implémenté dans le fichier et leur cohérence vis à vis du schéma et sa bonne exécution
+
+4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
+
+j'ai gardé lê fichier entier et fusionné dans le projet.
+
+5. **Ce que j'aurais dû préciser dans le prompt** :
+
+Résultat cohérent avec mes attentes, le context est bon, je n'ai donc pas d'ajout à faire (selon moi)
