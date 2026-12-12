@@ -30,6 +30,7 @@
 - Un film a forcément une durée (en minute).
 - La durée d’un film doit être supérieure à 0.
 - Un film a forcément un seul genre.
+- chaque film porte un code CCD
 
 ### Séance
 
@@ -40,7 +41,7 @@
 - Une séance à prix inconnu reste programmée.
 - Le prix, s’il est renseigné, ne peut pas être inférieur à 0.
 - Une séance a un nombre de places vendues : minimum 0
-- Une salle ne peut pas accueillir deux séances
+- Une salle ne peut pas accueillir deux séances au même moment
 - Une séance à un prix même NULL
 - Une séance ne peut pas avoir moins de 0 place vendu
 
@@ -53,9 +54,6 @@
 
 ## Limites connues
 
-- pas de limite d'age
-- pas de gestion de ville
-- pas de type de séance (3D, 4DX etc.)
 - une séance à un prix unique
 - places vendues supérieur au maximum égal à la capacité de la salle concernée.
 - Pas deux séances en même temps dans la même salle
