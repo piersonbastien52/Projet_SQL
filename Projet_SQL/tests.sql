@@ -60,6 +60,8 @@ FROM cinema;
 
 -- @refuse Une salle appartient forcément à un cinéma existant.
 INSERT INTO salle (id_cinema, nom, capacite)
+
+-- @accepte Une séance à prix inconnu reste programmée.
 VALUES (NULL, 'Salle de test', 100);
 
 -- @refuse Deux salles d'un même cinéma ne peuvent pas avoir le même nom.

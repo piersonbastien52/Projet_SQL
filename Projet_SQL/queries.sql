@@ -7,22 +7,30 @@
 
 -- Q1 Séances de la semaine et prix moyen, pour chaque cinéma (cinema, nb_seances, prix_moyen)
 
-SELECT c.nom AS cinema, COUNT(*) AS nb_seances, AVG(se.prix) AS prix_moyen
+SELECT
+    c.nom AS cinema,
+    COUNT(se.id_seance) AS nb_seances,
+    ROUND(AVG(se.prix), 2) AS prix_moyen
 FROM cinema c
-JOIN salle s ON c.id_cinema = s.id_cinema
-JOIN seance se ON s.id_salle = se.id_salle
-WHERE se.debut >= '2027-01-11' AND se.debut < '2027-01-18'
+LEFT JOIN salle s
+    ON s.id_cinema = c.id_cinema
+LEFT JOIN seance se
+    ON se.id_salle = s.id_salle
+    AND se.debut >= '2027-01-11'
+    AND se.debut <  '2027-01-18'
 GROUP BY c.nom
 ORDER BY c.nom;
 
 -- Q2 Séance la moins remplie, ex æquo compris (cinema, salle, film, debut, taux_remplissage)
 
-SELECT c.nom AS cinema, s.nom AS salle, f.titre AS film, se.debut, (se.places_vendues::decimal / s.capacite) AS taux_remplissage
+SELECT c.nom AS cinema, s.nom AS salle, f.titre AS film, se.debut, ROUND((se.places_vendues * 100 / s.capacite), 2) AS taux_remplissage
 FROM seance se
 JOIN salle s ON se.id_salle = s.id_salle
 JOIN cinema c ON s.id_cinema = c.id_cinema
 JOIN film f ON se.id_film = f.id_film
-ORDER BY taux_remplissage ASC;
+WHERE se.debut >= '2027-01-11'
+AND se.debut <  '2027-01-18'
+ORDER BY ROUND((se.places_vendues * 100 / s.capacite), 2) ASC;
 FETCH FIRST 1 ROWS WITH TIES;
 
 -- Q3 Films projetés dans au moins 3 cinémas (film, nb_cinemas)
@@ -32,9 +40,11 @@ FROM film f
 JOIN seance se ON f.id_film = se.id_film
 JOIN salle s ON se.id_salle = s.id_salle
 JOIN cinema c ON s.id_cinema = c.id_cinema
+WHERE se.debut >= '2027-01-11'
+AND se.debut <  '2027-01-18'
 GROUP BY f.titre
 HAVING COUNT(DISTINCT c.id_cinema) >= 3
-ORDER BY f.titre;
+ORDER BY nb_cinemas DESC, f.titre ASC;
 
 -- Q4 Films sans aucune séance de la semaine à moins de 7 € (film)
 
