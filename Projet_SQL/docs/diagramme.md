@@ -52,7 +52,7 @@ erDiagram
 
 <!-- Lisez chaque relation dans les deux sens, en français. -->
 
-Un cinéma possède une ou plusieurs salles ; une salle appartient à un seul cinéma. (cette cardinalité ne peux pas être vérifié dans ce modèle de base de données)
+Un cinéma possède une ou plusieurs salles ; une salle appartient à un seul cinéma. (cette cardinalité ne peut pas être vérifié dans ce modèle de base de données)
 Une salle accueille zéro ou plusieurs séances ; une séance se déroule dans une seule salle.
 Un film est projeté dans zéro ou plusieurs séances ; une séance projette un seul film.
 Un genre classe zéro ou plusieurs films ; un film a un seul genre.

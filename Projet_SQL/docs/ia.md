@@ -177,3 +177,32 @@ je n'ai rien fgardé des remarques cité plus haut. en ravanche d'autres résula
 5. **Ce que j'aurais dû préciser dans le prompt** :
 
 j'aurais peut être pu demander l'execution de chaque fichier et qu'elle réalise des tests sur chacun d'entre eux pour verifier le fonctionnement correct de la base de donnée.
+
+========================================================================================================================
+
+1. **Prompt utilisé** (copié tel quel) :
+
+j'ai des erreurs lors de l'execution de tests.sql, certains tests dépendent des autres et je ne le souhaite pas, est ce que tu peux corriger les tests interdépendants et corriger ceux qui génère des erreurs, si il te manque des fichiers ou des informations demande moi
+
+2. **Proposition reçue** (extrait utile) :
+
+J'ai réécrit tests.sql : chaque bloc est maintenant autonome. Je n'ai pas pu l'exécuter, donc il n'est pas testé.
+
+Ce qui causait les dépendances et les erreurs
+
+Les anciens tests s'appuyaient sur seed.sql (ORDER BY id_cinema LIMIT 1, SELECT nom FROM genre, etc.). Si le seed est vide ou différent, un INSERT ... SELECT ne touche aucune ligne : il est « accepté » sans erreur, et les tests @refuse échouent.
+Certains tests @refuse étaient refusés pour la mauvaise raison. Par exemple, « même adresse » insérait un nom identique pour chaque cinéma existant, donc c'était le nom qui violait la contrainte.
+Chaque bloc crée maintenant ses propres lignes (Cinéma fixture, Salle fixture, Genre fixture, Film fixture, code FIX001) et ne dépend plus ni du seed ni des autres blocs. Dans chaque test @refuse, la seule violation est celle qui est visée.
+J'ai aussi ajouté un test @refuse pour deux séances au même (salle, début), qui n'existait pas.
+
+3. **Ce que j'ai vérifié, et comment** (petit jeu de données, contre-exemple, calcul à la main...) :
+
+j'ai verifier les tests, rééexécuté la routine de test afin de voir si les corrections étaient éfficaces
+
+4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
+
+j'ai gardé et testé me fichier en vu de teste.
+
+5. **Ce que j'aurais dû préciser dans le prompt** :
+
+Résultat cohérent avec mes attentes, le context est bon, je n'ai donc pas d'ajout à faire (selon moi)

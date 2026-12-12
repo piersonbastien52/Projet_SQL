@@ -162,4 +162,4 @@ incohérent avec des vues « arrangées » se voit à la lecture.
 
 ## Nom, prénom, groupe
 
-<!-- à compléter -->
+PIERSON Bastien Groupe B1
